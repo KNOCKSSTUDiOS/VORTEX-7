@@ -177,9 +177,9 @@ export const ExportPresetsModal: React.FC<ExportPresetsModalProps> = ({
       setFormContainer(basePreset.container);
       setFormBitrate(basePreset.bitrate);
       setFormResolution(basePreset.resolution);
-      setFormFps(basePreset.fps);
+      setFormFps(String(basePreset.fps ?? '24.000 fps'));
       setFormColorSpace(basePreset.colorSpace);
-      setFormAudioChannels(basePreset.audioChannels);
+      setFormAudioChannels(basePreset.audioChannels || 'Stereo 48kHz 24-bit');
       setFormNotes(`Based on ${basePreset.name}.`);
     } else {
       setFormName('Custom Studio Delivery Spec');

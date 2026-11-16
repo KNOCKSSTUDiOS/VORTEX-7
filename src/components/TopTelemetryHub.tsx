@@ -105,10 +105,10 @@ export const TopTelemetryHub: React.FC<TopTelemetryHubProps> = ({
             title="Launch Gallery & Studio Welcome"
             className="flex items-center gap-2 group cursor-pointer"
           >
-            <div className="w-7 h-7 rounded-xs p-0.5 shadow-[0_0_10px_rgba(252,142,172,0.4)] bg-[#0A0A0A] border border-[#FC8EAC]/60 flex items-center justify-center overflow-hidden">
+            <div className="w-8 h-8 rounded-xs p-0.5 shadow-[0_0_12px_rgba(255,215,0,0.5)] bg-[#0A0A0A] border border-[#FFD700]/60 flex items-center justify-center overflow-hidden shrink-0">
               <img
-                src="/vortex7-icon-1024-transparent.png"
-                alt="Vortex 7 Logo"
+                src="/assets/aistudio/Meta_AI_V7_b7d1cea4.png"
+                alt="Vortex 7 Official Crest"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -116,7 +116,7 @@ export const TopTelemetryHub: React.FC<TopTelemetryHubProps> = ({
               <span className="font-extrabold text-base tracking-wider text-gradient-chrome">
                 KNOCKSSTUDiOS™ ©
               </span>
-              <span className="text-[10px] text-[#FFDAB9] font-mono tracking-widest">[KNOCKS]</span>
+              <span className="text-[10px] text-[#FFD700] font-mono tracking-widest">[KNOCKS]</span>
               <span className="hidden lg:inline text-[9px] text-[#E0FFFF] border border-[#E0FFFF]/30 px-1.5 py-0.2 rounded-xs font-mono tracking-wider">
                 HOLLYWOOD MOTiON PiCTURES
               </span>

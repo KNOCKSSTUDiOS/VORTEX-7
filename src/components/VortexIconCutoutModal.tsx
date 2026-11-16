@@ -66,11 +66,11 @@ echo "VORTEX 7 icons ready in ~/Downloads/vortex7_icons/"`;
 
   const ICON_ASSETS = [
     {
-      title: 'Master Icon (1024x1024 Transparent)',
-      desc: 'Native transparent PNG for Unity, Unreal, and Custom Stores',
-      path: '/vortex7-icon-1024-transparent.png',
+      title: 'Official Sovereign Crest (1024x1024 Transparent)',
+      desc: 'Ornate mechanical shield, dripping gold 7, clockwork gears & violet plasma lightning',
+      path: '/assets/aistudio/Meta_AI_V7_b7d1cea4.png',
       size: '1024 x 1024',
-      badge: 'MASTER PNG',
+      badge: 'OFFICIAL CREST',
     },
     {
       title: 'Master Solid (1024x1024 Dark Gunmetal)',
@@ -116,10 +116,10 @@ echo "VORTEX 7 icons ready in ~/Downloads/vortex7_icons/"`;
         {/* Top Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#252A38] bg-[#161922]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xs overflow-hidden border border-[#FFDAB9]/50 shadow-[0_0_10px_rgba(255,218,185,0.3)] bg-[#0A0A0E]">
+            <div className="w-9 h-9 rounded-xs overflow-hidden border border-[#FFD700]/60 shadow-[0_0_12px_rgba(255,215,0,0.5)] bg-[#0A0A0E] p-0.5">
               <img
-                src="/vortex7-icon-1024-transparent.png"
-                alt="Vortex 7 Icon"
+                src="/assets/aistudio/Meta_AI_V7_b7d1cea4.png"
+                alt="Vortex 7 Official Crest"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -185,7 +185,7 @@ echo "VORTEX 7 icons ready in ~/Downloads/vortex7_icons/"`;
 
                 {/* Rendered Cutout Image */}
                 <img
-                  src="/vortex7-icon-1024-transparent.png"
+                  src={previewBg === 'dark' ? '/vortex7-icon-1024-solid.png' : '/vortex7-icon-1024-transparent.png'}
                   alt="Vortex 7 Cutout"
                   className={`relative z-10 w-52 h-52 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)] transition-transform duration-300 ${
                     previewBg === 'android' ? 'scale-90 rounded-3xl' : ''

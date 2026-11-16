@@ -54,7 +54,7 @@ class KnockStudioAudioEngine {
     for (let i = 0; i < bands.length; i++) {
       const b = bands[i];
       const filter = this.ctx.createBiquadFilter();
-      filter.type = b.type;
+      filter.type = (b.type as BiquadFilterType) || 'peaking';
       filter.frequency.setValueAtTime(b.freq, this.ctx.currentTime);
       filter.gain.setValueAtTime(b.gain, this.ctx.currentTime);
       filter.Q.setValueAtTime(b.q, this.ctx.currentTime);

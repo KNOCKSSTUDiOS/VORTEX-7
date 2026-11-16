@@ -1,135 +1,145 @@
 export type MediaMedium =
+  | 'nch_suite'
+  | 'ai_battle'
+  | 'bioscience'
+  | 'gemini_ai'
   | 'video'
   | 'audio'
   | 'picture'
   | 'mesh3d'
   | 'content'
-  | 'nch_suite'
   | 'storage'
   | 'cinema'
-  | 'ai_battle'
-  | 'chat'
-  | 'bioscience'
-  | 'gemini_ai';
+  | 'chat';
 
-export interface NchAppTile {
-  id: string;
-  name: string;
-  subTitle: string;
-  description: string;
-  category: 'sound' | 'picture' | 'video' | 'upload' | 'avatar' | 'shaders' | 'ai' | 'repo';
-  categoryLabel: string;
-  icon: string;
-  targetMedium?: MediaMedium;
-  actionId: string;
-  tag?: string;
-  badge?: string;
-}
+export type DualEngineView = 'split' | 'single' | 'matrix' | 'full_tile' | 'generator-focus' | 'editor-focus';
 
+export type SubscriptionTierId = 'starter' | 'creator' | 'studio' | 'executive_enterprise';
 
-export type DualEngineView = 'split' | 'generator-focus' | 'editor-focus';
-
-export type AspectRatioType = 'imax_1.43' | 'cinemascope_2.39' | 'standard_16_9' | 'portrait_9_16';
-
-export type SubscriptionTierId = 'free' | 'pro' | 'business' | 'enterprise' | 'school';
-
-export interface SubscriptionTier {
-  id: SubscriptionTierId;
-  name: string;
-  badge: string;
-  price: string;
-  renderLimits: string;
-  enginePipes: string;
-  features: string[];
-  cryptoSignature: string;
-  color: string;
-}
+export type AspectRatioType =
+  | 'imax_1.43'
+  | 'cinemascope_2.39'
+  | 'standard_16_9'
+  | 'portrait_9_16'
+  | '1.43:1'
+  | '16:9'
+  | '2.39:1'
+  | '9:16'
+  | '1:1';
 
 export interface TelemetryState {
   smartRouterActive: boolean;
   tempestNodeSynced: boolean;
   infinityCoreOptimized: boolean;
-  fps: number;
+  rustZeroCopyOps: number;
   wasmLatencyMs: number;
-  computeLatencyMs: number;
   memoryBufferMb: number;
-  activeThreads: number;
-  activeKernels: number;
-  routeMode: 'RUST_WASM_EFRAME' | 'COMPUTE_KERNEL_TELEMETRY' | 'HYBRID_PIPELINE';
+  fps: number;
+  resolution?: string;
+  computeLatencyMs?: number;
+  activeThreads?: number;
+  activeKernels?: number;
+  routeMode?: string;
   rustMemorySafeVerified?: boolean;
-  rustZeroCopyOps?: number;
   wasmMirrorsActive?: number;
+}
+
+export interface OwnerProfile {
+  email: string;
+  isOwner: boolean;
+  role: string;
+  licenseKey: string;
+  hardwareKey: string;
+  unlockedAt: string;
+}
+
+export interface StudioAsset {
+  id: string;
+  name: string;
+  category: 'video' | 'audio' | 'image' | '3d' | 'script';
+  size: string;
+  format: string;
+  resolution?: string;
+  dateAdded: string;
+  downloadUrl?: string;
 }
 
 export interface TimelineClip {
   id: string;
-  trackId: string; // V1, V2, FX, A1, A2, LIP
+  trackId: string;
   title: string;
   startSec: number;
   durationSec: number;
   color: string;
-  thumbnail?: string;
   visemePhoneme?: string;
+  thumbnailUrl?: string;
 }
 
 export interface ColorGradeState {
-  lift: number; // -100 to 100
-  gamma: number; // -100 to 100
-  gain: number; // -100 to 100
-  exposure: number; // -5 to +5
-  contrast: number; // 0 to 200
-  saturation: number; // 0 to 200
-  temperature: number; // -100 to 100
-  tint: number; // -100 to 100
-  bwConversion: boolean;
-  vintageMatrix: 'none' | 'kodachrome' | 'technicolor' | 'cyberpunk_fresnel' | 'noir_high_contrast';
-  pencilSketchMode: boolean;
-  pencilHatchDensity: number;
-  pencilLineWeight: number;
+  exposure: number;
+  contrast: number;
+  saturation: number;
+  temperature: number;
+  tint: number;
+  vintageMatrix: string;
+  lift?: number;
+  gamma?: number;
+  gain?: number;
+  bwConversion?: boolean;
+  pencilSketchMode?: boolean;
+  pencilHatchDensity?: number;
+  pencilLineWeight?: number;
 }
 
 export interface ParametricBand {
-  id: number;
-  type: 'lowshelf' | 'peaking' | 'highshelf';
-  freq: number; // Hz
-  gain: number; // dB (-15 to +15)
-  q: number; // 0.1 to 10
+  id: string | number;
+  label?: string;
+  freq: number;
+  gain: number;
+  q: number;
+  type?: BiquadFilterType | string;
+}
+
+export interface VisemePhoneme {
+  phoneme?: string;
+  viseme?: string;
+  weight?: number;
+  active?: boolean;
+  jawOpen?: number;
+  mouthPucker?: number;
+  mouthWide?: number;
+  lipPress?: number;
 }
 
 export interface AudioEngineState {
   isPlaying: boolean;
-  bpm: number;
   masterVolume: number;
-  sub808Drive: number;
-  sub808Decay: number;
-  sub808Harmonics: number;
-  spatialX: number; // -100 to 100
-  spatialY: number; // -100 to 100
-  spatialSurroundMode: 'stereo' | 'dolby_5_1' | 'dts_spatial_360';
   eqBands: ParametricBand[];
-  activeViseme: string;
-}
-
-export interface VisemePhoneme {
-  phoneme: string;
-  viseme: 'REST' | 'AA' | 'EE' | 'OH' | 'UH' | 'MBP' | 'FV' | 'L' | 'TH' | 'GK';
-  jawOpen: number;
-  mouthPucker: number;
-  mouthWide: number;
-  lipPress: number;
+  subHarmonicPunch?: boolean;
+  visemeActive?: boolean;
+  spatialX?: number;
+  spatialY?: number;
+  bpm?: number;
+  sub808Decay?: number;
+  sub808Drive?: number;
+  sub808Harmonics?: number;
+  spatialSurroundMode?: string;
+  activeViseme?: string;
 }
 
 export interface ThreeDMeshConfig {
-  modelType: 'cyber_helmet' | 'combat_drone' | 'mech_chassis' | 'viseme_head' | 'cyber_blade';
+  meshType?: string;
   wireframe: boolean;
-  vertexCount: number;
+  color?: string;
   roughness: number;
   metalness: number;
-  clearcoat: number;
-  emissiveIntensity: number;
-  vertexDisplacement: number;
+  clearcoat?: number;
+  emissiveIntensity?: number;
+  vertexDisplacement?: number;
   lifeMeshTracking: boolean;
   rotationSpeed: number;
+  modelType?: string;
+  vertexCount?: number;
 }
 
 export interface StoryboardScene {
@@ -140,7 +150,7 @@ export interface StoryboardScene {
   dialogue: string;
   character: string;
   phonemes: string;
-  shotType: 'Extreme Wide' | 'Wide' | 'Medium' | 'Close-Up' | 'Macro Extreme' | 'Orbital Drone';
+  shotType: string;
   lensFocal: string;
   durationSec: number;
 }
@@ -148,25 +158,51 @@ export interface StoryboardScene {
 export interface TerminalLog {
   id: string;
   timestamp: string;
-  level: 'info' | 'warn' | 'success' | 'wasm' | 'error';
-  text: string;
+  message?: string;
+  text?: string;
+  level: 'info' | 'warn' | 'error' | 'success' | 'wasm';
 }
 
-export type PresetCategory = 'all' | 'imax' | 'cinema' | 'social_media' | 'broadcast' | 'custom';
+export type PresetCategory =
+  | 'broadcast'
+  | 'cinema'
+  | 'social'
+  | 'social_media'
+  | 'audio'
+  | 'archive'
+  | 'imax'
+  | 'all'
+  | 'custom';
 
 export interface ExportPreset {
   id: string;
   name: string;
-  category: 'imax' | 'cinema' | 'social_media' | 'broadcast' | 'custom';
+  category: PresetCategory;
   codec: string;
   container: string;
-  bitrate: string;
   resolution: string;
-  fps: string;
+  bitrate: string;
   colorSpace: string;
-  audioChannels: string;
+  hardwareAcceleration?: boolean;
+  fps?: number | string;
+  audioChannels?: string;
   isDefault?: boolean;
   notes?: string;
-  createdAt?: string;
+  createdAt?: string | number;
 }
 
+export interface NchAppTile {
+  id: string;
+  name: string;
+  category: string;
+  desc?: string;
+  description?: string;
+  subTitle?: string;
+  categoryLabel?: string;
+  targetMedium?: MediaMedium;
+  badge?: string;
+  icon: string | any;
+  actionUrl?: string;
+  actionId?: string;
+  platform?: string;
+}

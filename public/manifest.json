@@ -6,9 +6,9 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "theme_color": "#0A0A0E",
   "background_color": "#0A0A0E",
-  "orientation": "any",
   "categories": ["entertainment", "photo", "video", "productivity"],
   "icons": [
     {
@@ -30,9 +30,9 @@
       "purpose": "maskable"
     },
     {
-      "src": "/vortex7-icon-1024-solid.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

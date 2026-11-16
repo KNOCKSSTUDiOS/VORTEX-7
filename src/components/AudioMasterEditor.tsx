@@ -161,7 +161,7 @@ export const AudioMasterEditor: React.FC<AudioMasterEditorProps> = ({
       const d = Math.hypot(bx - x, by - y);
       if (d < minDist) {
         minDist = d;
-        closestId = band.id;
+        closestId = Number(band.id);
       }
     });
 
@@ -333,8 +333,8 @@ export const AudioMasterEditor: React.FC<AudioMasterEditorProps> = ({
                   value={activeBand.q}
                   onChange={(e) => {
                     const q = Number(e.target.value);
-                    onUpdateEqBand(activeBand.id, activeBand.freq, activeBand.gain, q);
-                    audioEngine.updateFilterBand(activeBand.id, activeBand.freq, activeBand.gain, q);
+                    onUpdateEqBand(Number(activeBand.id), activeBand.freq, activeBand.gain, q);
+                    audioEngine.updateFilterBand(Number(activeBand.id), activeBand.freq, activeBand.gain, q);
                   }}
                   className="w-full accent-[#FC8EAC] cursor-pointer"
                 />

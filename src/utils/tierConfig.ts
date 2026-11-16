@@ -1,89 +1,48 @@
-import { SubscriptionTier, SubscriptionTierId } from '../types';
+import { SubscriptionTierId } from '../types';
 
-export const SUBSCRIPTION_TIERS: Record<SubscriptionTierId, SubscriptionTier> = {
-  free: {
-    id: 'free',
-    name: 'COMMUNITY RUNTIME',
-    badge: 'FREE / LOCAL',
-    price: '$0 / mo',
-    renderLimits: '1080p SDR · 30 FPS · 2 WASM Threads',
-    enginePipes: 'Local Rust/WASM Core · Standard eframe',
-    features: [
-      'Dual-Engine Video, Audio, Image & 3D Generators',
-      'Local WebAssembly Timeline Math',
-      'Standard 4-Track NLE Workspace',
-      'Local Canvas Sketch & Color Matrix',
-      'Community Presets & Model Stubs',
-    ],
-    cryptoSignature: 'ECDSA_SHA256_LOCAL_COMMUNITY_FREE_99F02A',
-    color: '#8A99AD',
+export interface TierConfig {
+  id: SubscriptionTierId;
+  name: string;
+  badge: string;
+  description: string;
+  color: string;
+  features: string[];
+  cryptoSignature?: string;
+  price?: string;
+  renderLimits?: string;
+}
+
+export const SUBSCRIPTION_TIERS: Record<SubscriptionTierId, TierConfig> = {
+  starter: {
+    id: 'starter',
+    name: 'Standard Indie',
+    badge: 'INDIE 1080P',
+    description: 'Basic NLE cutting, local export, stereo audio preview.',
+    color: '#00F5D4', // Cinema Cyan
+    features: ['1080p 60fps Playback', 'Stereo 48kHz Output', 'Standard FX Matrix'],
   },
-  pro: {
-    id: 'pro',
-    name: 'KNOCKS PRO DIRECTOR',
-    badge: 'PRO DIRECTOR',
-    price: '$49 / mo',
-    renderLimits: '4K DCI HDR · 60 FPS · 8 WASM Threads',
-    enginePipes: 'TEMPEST_NODE Local Compute · wgpu Hardware Accel',
-    features: [
-      'IMAX 1.43:1 & Cinemascope 2.39:1 Multi-Crop Master',
-      'Real-Time 5-Band Parametric EQ & 808 Sub Sculpting',
-      'DTS Spatial 360 Head-Tracking Simulation',
-      'Uncapped Dual-Engine Editing + AI Synthesis',
-      'Native Python / Rust CLI Execution Pipe',
-    ],
-    cryptoSignature: 'KNOCKS_PRO_SIG_8C39F4A801_TEMPEST_DEV',
-    color: '#FFDAB9',
+  creator: {
+    id: 'creator',
+    name: 'Cinema Creator',
+    badge: 'CREATOR 4K',
+    description: '4K ProRes editing, HDR grading, multi-track audio visualizer.',
+    color: '#8B5CF6', // Electric Violet
+    features: ['4K DCI Timeline', 'Dolby 5.1 Spatial Audio', '3D Viewport Shaders'],
   },
-  business: {
-    id: 'business',
-    name: 'STUDIO PIPELINE',
-    badge: 'BUSINESS STUDIO',
-    price: '$189 / mo',
-    renderLimits: '8K Master · 120 FPS · 16 Threads + Cluster GPU',
-    enginePipes: 'Dual TEMPEST Clusters + Cloud Fabricator Priority',
-    features: [
-      'Multi-seat Studio Timeline Lock & Collaboration',
-      'PBR Vertex Shaders & 3D Life-Mesh Realtime Tracking',
-      'Automated Lip-Sync Phoneme-to-Viseme Mesh Generator',
-      'ProRes 4444 XQ & Avid DNxHR Render Export',
-      'Dedicated Autonomous Smart-Routing Telemetry Nodes',
-    ],
-    cryptoSignature: 'KNOCKS_BIZ_CORP_AUTHENTICATED_SEC256K1_EA77',
-    color: '#FC8EAC',
+  studio: {
+    id: 'studio',
+    name: 'Hollywood Studio FX',
+    badge: 'STUDIO 8K RAW',
+    description: '8K RED/ARRI RAW, real-time node grading, WebAssembly zero-copy acceleration.',
+    color: '#E0FFFF', // High-Tech Platinum
+    features: ['8K RAW Dual Pipeline', 'Rust/WASM Hardware Node', 'Direct Drive Sync'],
   },
-  enterprise: {
-    id: 'enterprise',
-    name: 'GLOBAL INDUSTRIAL ENTERPRISE',
-    badge: 'ENTERPRISE APEX',
-    price: '$890 / mo',
-    renderLimits: 'Unlimited 16K Master · High-Density GPU Farm',
-    enginePipes: 'INFINITY-CORE-ENGINE Global Supercluster Nodes',
-    features: [
-      'Zero-Latency High-Compute Cinema Rendering',
-      'Full Modern Warfare Game-Engine Motion Tracking Rig',
-      'Dedicated Air-Gapped Local Cluster Orchestration',
-      'Custom Deep PBR Shaders & Custom Kernel Synthesis',
-      '24/7 SLA + Enterprise Cryptographic Hardware Key',
-    ],
-    cryptoSignature: 'INFINITY_ENTERPRISE_APEX_KEY_0x992B1CFF8',
-    color: '#E0FFFF',
-  },
-  school: {
-    id: 'school',
-    name: 'INSTITUTIONAL / ACADEMY',
-    badge: 'ACADEMY INFINITY',
-    price: '$12 / seat',
-    renderLimits: '4K Cinematic · 60 FPS · Unlimited Student Seats',
-    enginePipes: 'Linked Directly to Infinity Pipeline Academic Nodes',
-    features: [
-      'Curriculum-Ready Screenwriting & Storyboard Engine',
-      'Lab-Wide WebAssembly eframe/wgpu Workstations',
-      'Automated Rubric & Shot Breakdown Annotations',
-      'Direct Pipeline Link to INFINITY-CORE Educational Quota',
-      'Institutional Cryptographic License Pool',
-    ],
-    cryptoSignature: 'ACADEMY_INFINITY_EDU_POOL_SIGN_VALID_4B001',
-    color: '#8A2BE2',
+  executive_enterprise: {
+    id: 'executive_enterprise',
+    name: 'Sovereign Pro Enterprise',
+    badge: 'SOVEREIGN OWNER',
+    description: 'Executive Owner Vault, full PWA offline package, autonomous multi-platform deployment.',
+    color: '#FFD700', // Sovereign Titanium Gold (No peach!)
+    features: ['Full Executive Vault Access', 'Autonomous Multi-Platform Engine', 'Zero-Latency Pipeline'],
   },
 };

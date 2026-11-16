@@ -2,25 +2,21 @@
 
 @layer base {
   :root {
-    --void-black: #0a0a0a;
-    --gunmetal-dark: #121212;
-    --gunmetal-medium: #1b1d22;
-    --gunmetal-light: #262930;
-    --gunmetal-border: #323742;
-    --titanium-gold: #ffd700;
-    --flamingo-pink: #fc8eac;
-    --pearl-cyan: #e0ffff;
-    --pearl-white: #f5fffa;
-    --magenta-fallback: #ff007f;
-    --violet-fallback: #8a2be2;
+    --gold-primary: #FFD700;
+    --gold-bright: #FFE84D;
+    --cyan-cinema: #00F5D4;
+    --cyan-glow: rgba(0, 245, 212, 0.4);
+    --gold-glow: rgba(255, 215, 0, 0.4);
+    --obsidian-bg: #0A0A0E;
+    --panel-bg: #12151D;
+    --border-dark: #222736;
   }
 
   body {
-    background-color: #0a0a0a;
-    color: #f5fffa;
-    font-family: 'Outfit', sans-serif;
+    background-color: #0A0A0E;
+    color: #F0F4F8;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
-    user-select: none;
   }
 
   code, pre, .font-mono {
@@ -28,118 +24,37 @@
   }
 }
 
-/* Metallic brushed plate surface */
-.bg-brushed-metal {
-  background: linear-gradient(135deg, #181a1f 0%, #121417 50%, #16181d 100%);
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.015) 0px,
-    rgba(255, 255, 255, 0.015) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-}
-
-.bg-gunmetal-bevel {
-  background: linear-gradient(180deg, #1f2229 0%, #14161a 100%);
-  border-top: 1px solid rgba(224, 255, 255, 0.15);
-  border-left: 1px solid rgba(255, 215, 0, 0.1);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.8);
-  border-right: 1px solid rgba(0, 0, 0, 0.6);
-}
-
-.bg-metallic-plate {
-  background: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.05) 0%, transparent 70%),
-              linear-gradient(180deg, #16181d 0%, #0e1013 100%);
-  box-shadow: inset 0 1px 0 rgba(245, 255, 250, 0.08), 0 4px 12px rgba(0, 0, 0, 0.5);
-}
-
-/* Bioluminescent glows */
-.glow-cyan {
-  box-shadow: 0 0 12px rgba(224, 255, 255, 0.35);
-}
-
-.glow-gold {
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
-}
-
-.glow-pink {
-  box-shadow: 0 0 12px rgba(252, 142, 172, 0.35);
-}
-
-.glow-pearlescent {
-  box-shadow: 0 0 18px rgba(224, 255, 255, 0.25), 0 0 35px rgba(252, 142, 172, 0.15);
-}
-
-.text-gradient-pearlescent {
-  background: linear-gradient(135deg, #e0ffff 0%, #ffd700 50%, #fc8eac 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-chrome {
-  background: linear-gradient(180deg, #ffffff 0%, #cfd5e0 45%, #8890a0 55%, #f5fffa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* 3D Metallic Cinema Typography */
-.text-cinema-3d {
-  background: linear-gradient(180deg, #FFFFFF 0%, #E8EEF5 30%, #A2AFBE 50%, #4D5766 52%, #CBD5E1 70%, #FFFFFF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 0 #1b2029) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 25px rgba(255, 218, 185, 0.35));
-}
-
-.text-cinema-glow-orange {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFE0B2 35%, #FF9800 60%, #E65100 80%, #FFA726 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 20px rgba(255, 152, 0, 0.5)) drop-shadow(0 0 40px rgba(255, 87, 34, 0.3));
-}
-
-.text-cinema-glow-cyan {
-  background: linear-gradient(180deg, #FFFFFF 0%, #E0FFFF 35%, #00E5FF 60%, #00838F 80%, #80DEEA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.5)) drop-shadow(0 0 40px rgba(0, 131, 143, 0.3));
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-.animate-spin-slow {
-  animation: spinSlow 20s linear infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-/* Custom industrial scrollbars */
+/* Custom Cinema HUD Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #0d0f12;
+  background: #0A0A0E;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #272c36;
-  border-radius: 2px;
-  border: 1px solid rgba(224, 255, 255, 0.1);
+  background: #252B3B;
+  border-radius: 3px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffdab9;
+  background: #00F5D4;
 }
 
+/* Glow and Scanner Utilities */
+.cinema-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.35);
+}
+
+.cinema-glow-gold {
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+}
+
+.scanner-beam {
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 212, 0.6), transparent);
+  animation: scan 3s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

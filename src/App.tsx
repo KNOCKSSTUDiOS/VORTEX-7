@@ -60,10 +60,10 @@ export default function App() {
   const [activeMedium, setActiveMedium] = useState<MediaMedium>('video');
   const [dualView, setDualView] = useState<DualEngineView>('split');
 
-  const [aspectRatio, setAspectRatio] = useState<AspectRatioType>('imax_1.43');
+  const [aspectRatio, setAspectRatio] = useState<any>('1.43:1');
 
   // Subscription Tier & Modal
-  const [currentTier, setCurrentTier] = useState<SubscriptionTierId>('pro');
+  const [currentTier, setCurrentTier] = useState<SubscriptionTierId>('studio');
   const [isTierModalOpen, setIsTierModalOpen] = useState<boolean>(false);
 
   // Timeline & Playback

@@ -201,17 +201,30 @@ export const KnocksStudioCenterStage: React.FC<KnocksStudioCenterStageProps> = (
       {/* =========================================================================
           1. HEADER (Exact match to user HTML with branding KNOCKSSTUDiOS)
          ========================================================================= */}
-      <header className="sticky top-0 z-40 bg-[#0C0E14]/95 border-b border-[#212635] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md shadow-xl">
-        <div className="flex flex-col sm:flex-row items-baseline gap-3 text-center sm:text-left">
-          <h1
-            onClick={() => scrollTo('home')}
-            className="text-2xl sm:text-3xl font-black tracking-wider text-cinema-3d cursor-pointer hover:brightness-125 transition-all uppercase"
+      <header className="sticky top-0 z-40 bg-[#0C0E14]/95 border-b border-[#212635] px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md shadow-xl">
+        <div className="flex flex-row items-center gap-3.5 text-center sm:text-left">
+          <button
+            onClick={onOpenIconModal}
+            className="group relative flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95 shrink-0"
+            title="Vortex 7 Official Mechanical Crest - Tap to Open Deployment Suite"
           >
-            KNOCKSSTUDiOS
-          </h1>
-          <p className="text-xs text-[#FFDAB9] font-mono tracking-widest border border-[#FFDAB9]/40 px-2 py-0.5 rounded-xs">
-            HOLLYWOOD MOTiON PiCTURES
-          </p>
+            <img
+              src="/assets/aistudio/Meta_AI_V7_b7d1cea4.png"
+              alt="Vortex 7 Official Crest"
+              className="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(255,215,0,0.5)] group-hover:drop-shadow-[0_0_20px_rgba(155,93,229,0.8)]"
+            />
+          </button>
+          <div className="flex flex-col sm:flex-row items-baseline gap-2.5">
+            <h1
+              onClick={() => scrollTo('home')}
+              className="text-2xl sm:text-3xl font-black tracking-wider text-cinema-3d cursor-pointer hover:brightness-125 transition-all uppercase"
+            >
+              KNOCKSSTUDiOS
+            </h1>
+            <p className="text-xs text-[#FFD700] font-mono tracking-widest border border-[#FFD700]/50 px-2 py-0.5 rounded-xs bg-[#FFD700]/10">
+              HOLLYWOOD MOTiON PiCTURES
+            </p>
+          </div>
         </div>
 
         {/* User's exact Nav links */}
@@ -363,10 +376,27 @@ export const KnocksStudioCenterStage: React.FC<KnocksStudioCenterStageProps> = (
               (SOUND), PICTURE, VIDEO, UPLOADS, 3D, SHADERS
             </p>
 
-            <div className="py-4">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-cinema-3d uppercase">
-                KNOCKSSTUDiOS
-              </h1>
+            {/* Master Official Vortex 7 Mechanical Crest Presentation */}
+            <div className="py-4 flex flex-col items-center justify-center">
+              <button
+                onClick={onOpenIconModal}
+                className="group relative cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+                title="Vortex 7 Sovereign Mechanical Crest · Tap to Open Multi-Platform Exporter"
+              >
+                {/* Backlight volumetric halo */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#9B5DE5]/30 via-[#FFD700]/30 to-[#00F5D4]/30 blur-3xl rounded-full pointer-events-none group-hover:opacity-100 opacity-60 transition-opacity" />
+                <img
+                  src="/assets/aistudio/Meta_AI_V7_b7d1cea4.png"
+                  alt="KNOCKSSTUDiOS Vortex 7 Sovereign Crest"
+                  className="relative z-10 w-44 sm:w-56 md:w-64 h-auto object-contain drop-shadow-[0_0_35px_rgba(255,215,0,0.5)] transition-all group-hover:drop-shadow-[0_0_55px_rgba(155,93,229,0.85)]"
+                />
+              </button>
+
+              <div className="pt-4">
+                <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-cinema-3d uppercase">
+                  KNOCKSSTUDiOS
+                </h1>
+              </div>
             </div>
           </div>
 

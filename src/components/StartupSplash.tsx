@@ -32,7 +32,7 @@ const GALLERY_PREVIEWS = [
     aspect: 'DTS SPATIAL 360',
     medium: 'AUDIO SYNTHESIS',
     gradient: 'from-[#0A0A0A] via-[#24170d] to-[#362013]',
-    accent: '#FFDAB9',
+    accent: '#FFD700',
     tag: '5-BAND EQ · 45Hz SUB',
   },
   {
@@ -132,17 +132,19 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
       {/* Top Metallic Header Bar */}
       <header className="relative z-10 flex items-center justify-between px-8 py-5 border-b border-[#2A2D34] bg-[#0E1014]/80 backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded bg-gradient-to-br from-[#E0FFFF] via-[#FFDAB9] to-[#FC8EAC] flex items-center justify-center p-0.5 shadow-[0_0_15px_rgba(255,218,185,0.3)]">
-            <div className="w-full h-full bg-[#0A0A0A] rounded-xs flex items-center justify-center font-bold text-xs tracking-tighter text-[#E0FFFF]">
-              KS
-            </div>
+          <div className="w-10 h-10 rounded-xs flex items-center justify-center p-0.5 shadow-[0_0_15px_rgba(255,215,0,0.4)] bg-[#0A0A0A] border border-[#FFD700]/50 overflow-hidden shrink-0">
+            <img
+              src="/assets/aistudio/Meta_AI_V7_b7d1cea4.png"
+              alt="KNOCKSSTUDiOS Official Crest"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold tracking-wider text-lg text-gradient-chrome">
                 KNOCKSSTUDiOS
               </span>
-              <span className="text-[10px] tracking-widest text-[#FFDAB9] font-mono border border-[#FFDAB9]/30 px-1.5 py-0.2 rounded-xs">
+              <span className="text-[10px] tracking-widest text-[#FFD700] font-mono border border-[#FFD700]/50 px-1.5 py-0.2 rounded-xs bg-[#FFD700]/10">
                 HOLLYWOOD MOTiON PiCTURES
               </span>
             </div>
@@ -163,11 +165,11 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
 
           <button
             onClick={onOpenTierModal}
-            className="flex items-center gap-2 px-3 py-1 bg-[#1C1F26] border border-[#FFDAB9]/40 rounded hover:border-[#FFDAB9] transition-colors"
+            className="flex items-center gap-2 px-3 py-1 bg-[#1C1F26] border border-[#FFD700]/40 rounded hover:border-[#FFD700] transition-colors"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FFDAB9]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#FFD700]" />
             <span className="text-[#A6B0BE]">TIER:</span>
-            <span className="text-[#FFDAB9] font-semibold">{tier.badge}</span>
+            <span className="text-[#FFD700] font-semibold">{tier.badge}</span>
           </button>
         </div>
       </header>
@@ -196,7 +198,7 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={handleLaunch}
-                className="group relative px-8 py-4 bg-gradient-to-r from-[#FFDAB9] via-[#FC8EAC] to-[#E0FFFF] text-[#0A0A0A] font-bold text-sm tracking-wider uppercase rounded-xs transition-all duration-300 hover:shadow-[0_0_25px_rgba(252,142,172,0.45)] flex items-center gap-3 cursor-pointer"
+                className="group relative px-8 py-4 bg-gradient-to-r from-[#FFD700] via-[#FC8EAC] to-[#E0FFFF] text-[#0A0A0A] font-bold text-sm tracking-wider uppercase rounded-xs transition-all duration-300 hover:shadow-[0_0_25px_rgba(252,142,172,0.45)] flex items-center gap-3 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current transition-transform group-hover:scale-110" />
                 <span>ENTER KNOCKSSTUDiOS WORKSPACE</span>
@@ -220,7 +222,7 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
               </div>
               <div>
                 <span className="text-[#6D7787] block text-[10px]">ROUTING ACCELERATION</span>
-                <span className="text-[#FFDAB9] font-semibold">Rust / WASM eframe</span>
+                <span className="text-[#FFD700] font-semibold">Rust / WASM eframe</span>
               </div>
               <div>
                 <span className="text-[#6D7787] block text-[10px]">COMPLIANCE</span>
@@ -238,7 +240,7 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
                   <span className="w-2 h-2 rounded-full bg-[#E0FFFF] animate-pulse" />
                   <span className="text-[#F5FFFA] font-semibold">LIVE ROTATING FEED</span>
                 </div>
-                <span className="text-[#FFDAB9] font-mono">{preview.medium}</span>
+                <span className="text-[#FFD700] font-mono">{preview.medium}</span>
               </div>
 
               {/* Shuffling Screen Frame */}
@@ -271,7 +273,7 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
                         key={idx}
                         onClick={() => setActiveSlide(idx)}
                         className={`w-2 h-2 rounded-full transition-all ${
-                          idx === activeSlide ? 'bg-[#FFDAB9] scale-125' : 'bg-[#2E3340]'
+                          idx === activeSlide ? 'bg-[#FFD700] scale-125' : 'bg-[#2E3340]'
                         }`}
                       />
                     ))}
@@ -286,7 +288,7 @@ export const StartupSplash: React.FC<StartupSplashProps> = ({
       {/* Bottom Ambient Audio Visualizer Ribbon & Studio Trademark */}
       <footer className="relative z-10 px-8 py-3 bg-[#0D0F13] border-t border-[#232731] flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-3 text-xs font-mono text-[#A6B0BE]">
-          <Volume2 className="w-4 h-4 text-[#FFDAB9]" />
+          <Volume2 className="w-4 h-4 text-[#FFD700]" />
           <span>AMBIENT ENGINE VISUALIZER</span>
           <span className="text-[#6D7787]">|</span>
           <span className="text-[11px] text-[#E0FFFF]">48kHz 24-BIT DOLBY MASTERED</span>
