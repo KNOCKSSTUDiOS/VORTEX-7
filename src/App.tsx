@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import {
   MediaMedium,
   DualEngineView,
@@ -18,7 +18,6 @@ import { DualMonitorWorkspace } from './components/DualMonitorWorkspace';
 import { LeftToolDock } from './components/LeftToolDock';
 import { RightInspectorPanel } from './components/RightInspectorPanel';
 import { BottomNLEWorkspace } from './components/BottomNLEWorkspace';
-import { ThreeDViewport } from './components/ThreeDViewport';
 import { PictureMatrixEditor } from './components/PictureMatrixEditor';
 import { AudioMasterEditor } from './components/AudioMasterEditor';
 import { ScriptStoryboardEditor } from './components/ScriptStoryboardEditor';
@@ -26,11 +25,8 @@ import { TierVerificationModal } from './components/TierVerificationModal';
 import { KnocksMasterSuiteLauncher } from './components/KnocksMasterSuiteLauncher';
 import { StorageIngestView } from './components/StorageIngestView';
 import { GoogleDriveConnectorModal } from './components/GoogleDriveConnectorModal';
-import { ThreeDCinemaShuffler } from './components/ThreeDCinemaShuffler';
 import { VortexIconCutoutModal } from './components/VortexIconCutoutModal';
 import { KnocksStudioCenterStage } from './components/KnocksStudioCenterStage';
-import { CyberHeroBattleGame3D } from './components/CyberHeroBattleGame3D';
-import { BioscienceStudio } from './components/BioscienceStudio';
 import { GeminiStudioSuite } from './components/GeminiStudioSuite';
 import { PlatformDeployModal } from './components/PlatformDeployModal';
 import { OwnerProvider } from './context/OwnerContext';
@@ -38,6 +34,19 @@ import { OwnerAuthModal } from './components/OwnerAuthModal';
 import { OwnerExecutiveVaultModal } from './components/OwnerExecutiveVaultModal';
 import { audioEngine } from './utils/audioEngine';
 import { rustWasmPipeline } from './utils/rustWasmMemorySafePipeline';
+
+const ThreeDViewport = lazy(() =>
+  import('./components/ThreeDViewport').then((module) => ({ default: module.ThreeDViewport }))
+);
+const ThreeDCinemaShuffler = lazy(() =>
+  import('./components/ThreeDCinemaShuffler').then((module) => ({ default: module.ThreeDCinemaShuffler }))
+);
+const CyberHeroBattleGame3D = lazy(() =>
+  import('./components/CyberHeroBattleGame3D').then((module) => ({ default: module.CyberHeroBattleGame3D }))
+);
+const BioscienceStudio = lazy(() =>
+  import('./components/BioscienceStudio').then((module) => ({ default: module.BioscienceStudio }))
+);
 
 export default function App() {
   // Master Workspace Mode: 'showcase' (the exact cinematic layout from user video) or 'pro_nle'
@@ -637,16 +646,18 @@ export default function App() {
               )}
 
               {activeMedium === 'cinema' && (
-                <ThreeDCinemaShuffler
-                  isImmersiveActive={isImmersiveFullTile}
-                  onToggleImmersive={() => setIsImmersiveFullTile(!isImmersiveFullTile)}
-                  onSelectScene={(sceneTitle) => {
-                    const verify = rustWasmPipeline.verifyAssetOperation('cinema_shuffler_stream', sceneTitle, 'video', 12582912);
-                    setLogs((prev) => [...prev, ...verify.logs]);
-                    setSourceClipTitle(sceneTitle);
-                    handleExecuteCommand(`select 24/7 scene "${sceneTitle}"`);
-                  }}
-                />
+                <Suspense fallback={<div className="w-full h-full bg-[#0A0A0E]" />}>
+                  <ThreeDCinemaShuffler
+                    isImmersiveActive={isImmersiveFullTile}
+                    onToggleImmersive={() => setIsImmersiveFullTile(!isImmersiveFullTile)}
+                    onSelectScene={(sceneTitle) => {
+                      const verify = rustWasmPipeline.verifyAssetOperation('cinema_shuffler_stream', sceneTitle, 'video', 12582912);
+                      setLogs((prev) => [...prev, ...verify.logs]);
+                      setSourceClipTitle(sceneTitle);
+                      handleExecuteCommand(`select 24/7 scene "${sceneTitle}"`);
+                    }}
+                  />
+                </Suspense>
               )}
 
               {activeMedium === 'video' && (
@@ -666,14 +677,16 @@ export default function App() {
               )}
 
               {activeMedium === 'mesh3d' && (
-                <ThreeDViewport
-                  config={meshConfig}
-                  onChangeConfig={(newCfg) => {
-                    const verify = rustWasmPipeline.verifyAssetOperation('mesh_vertex_pbr_alloc', (newCfg.modelType || meshConfig.modelType) + ' Mesh', 'mesh3d', 5242880);
-                    setLogs((prev) => [...prev, ...verify.logs]);
-                    setMeshConfig((prev) => ({ ...prev, ...newCfg }));
-                  }}
-                />
+                <Suspense fallback={<div className="w-full h-full bg-[#0A0A0E]" />}>
+                  <ThreeDViewport
+                    config={meshConfig}
+                    onChangeConfig={(newCfg) => {
+                      const verify = rustWasmPipeline.verifyAssetOperation('mesh_vertex_pbr_alloc', (newCfg.modelType || meshConfig.modelType) + ' Mesh', 'mesh3d', 5242880);
+                      setLogs((prev) => [...prev, ...verify.logs]);
+                      setMeshConfig((prev) => ({ ...prev, ...newCfg }));
+                    }}
+                  />
+                </Suspense>
               )}
 
               {activeMedium === 'picture' && (
@@ -752,14 +765,18 @@ export default function App() {
               )}
 
               {activeMedium === 'ai_battle' && (
-                <CyberHeroBattleGame3D
-                  onExecuteCommand={handleExecuteCommand}
-                  onExit={() => setActiveMedium('video')}
-                />
+                <Suspense fallback={<div className="w-full h-full bg-[#0A0A0E]" />}>
+                  <CyberHeroBattleGame3D
+                    onExecuteCommand={handleExecuteCommand}
+                    onExit={() => setActiveMedium('video')}
+                  />
+                </Suspense>
               )}
 
               {activeMedium === 'bioscience' && (
-                <BioscienceStudio onExecuteCommand={handleExecuteCommand} />
+                <Suspense fallback={<div className="w-full h-full bg-[#0A0A0E]" />}>
+                  <BioscienceStudio onExecuteCommand={handleExecuteCommand} />
+                </Suspense>
               )}
 
               {(activeMedium === 'gemini_ai' || activeMedium === 'chat') && (
@@ -869,14 +886,16 @@ export default function App() {
       {/* 9. THREE.JS 24/7 FULL-TILE SHUFFLE CINEMA (All hides to hover of mouse or touch of screen) */}
       {isImmersiveFullTile && (
         <div className="fixed inset-0 z-40 bg-[#050608] flex items-center justify-center overflow-hidden">
-          <ThreeDCinemaShuffler
-            isImmersiveActive={true}
-            onToggleImmersive={() => setIsImmersiveFullTile(false)}
-            onSelectScene={(title) => {
-              setSourceClipTitle(title);
-              handleExecuteCommand(`select 24/7 scene "${title}"`);
-            }}
-          />
+          <Suspense fallback={<div className="w-full h-full bg-[#050608]" />}>
+            <ThreeDCinemaShuffler
+              isImmersiveActive={true}
+              onToggleImmersive={() => setIsImmersiveFullTile(false)}
+              onSelectScene={(title) => {
+                setSourceClipTitle(title);
+                handleExecuteCommand(`select 24/7 scene "${title}"`);
+              }}
+            />
+          </Suspense>
 
           {/* Auto-Hiding HUD Overlay: Fully transparent (opacity-0) until hover of mouse or touch of screen */}
           <div className="absolute inset-0 pointer-events-none opacity-0 hover:opacity-100 active:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6 z-50">
